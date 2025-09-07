@@ -1,0 +1,45 @@
+version "0.0.1";
+
+primitive Email {
+    type "string"
+    description "valid email address"
+    semantic "email"
+    placeholder "john.doe@example.com"
+    privacy "PII"
+    hint formInputType "email"
+    hint unique
+}
+
+primitive UserId {
+    type "string"
+    description "User Unique Identifier"
+    format "uuid"
+    hint unique
+    hint serverGenerated
+}
+
+primitive UserName {
+    type "string"
+    description "User-defined display name"
+    privacy "PII"
+    hint minLength 2
+    hint maxLength 255
+}
+
+primitive UserPassword {
+    type "string"
+    description "User-defined login password"
+    semantic "password"
+    hint formInputType "password"
+    hint formAutocomplete "on"
+    hint minLength 12
+    hint maxLength 255
+    hint privacy "hidden"
+}
+
+entity User {
+    id UserId @primary
+    email Email
+    name UserName
+    password UserPassword
+}

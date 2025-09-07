@@ -1,11 +1,18 @@
-# Project name
+# Yorozuya
+
+万屋は、 HTML の <input> タグから API, そして DB のカラム定義に至るまでのすべてのスキーマを一律で定義し、
+不安全な型(`unknown` や `string`)をなくすことで安全性を高め、ユーザーがドメインロジックの実装に集中出来る
+ようにするためのスキーマ定義・型ジェネレータシステムです。
+
+このシステムはプログラミング言語・ライブラリ・フレームワークを問わず(runtime-agnostic)、任意のジェネレータ
+やプラグインを実装することで拡張することが可能です。
 
 ## Tech stacks
 
-- PHP, TypeScript, golang, Rustlang, ...
-- composer, npm, pnpm, deno, Cargo, ...
-- Next.js, Vue, React, ...
-- Unittest, E2E test, ...
+システムは基本的に TypeScript + deno-runtime で構成されています。
+
+- `deno fmt` で各ファイルのフォーマットを行います
+- `deno test` で各ユニットテストを行います
 
 ## Coding guidelines
 
@@ -16,11 +23,9 @@
 
 - .devcontainer/: DevContainer features
 - .github/: GitHub and Copilot features
-- server/
-- client/
-  - packages/
-- scripts/
-- docs/
+- docs/: 開発用ドキュメントとユーザー向けドキュメント
+- examples/: システム利用サンプル
+- src/: システムのメイン実装ソースコード
 
 ## Onboard guidance
 

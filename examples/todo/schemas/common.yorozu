@@ -1,0 +1,20 @@
+version "0.0.1";
+
+primitive CreatedAt {
+    type "int32"
+    unit "second"
+    description "Entity created-at timestamp(UnixTime)"
+    hint serverGenerated true
+}
+
+primitive UpdatedAt {
+    type "int32"
+    unit "second"
+    description "Entity updated-at timestamp(UnixTime)"
+    hint serverGenerated true
+}
+
+vo EntityTimestamp {
+    createdAt CreatedAt
+    updatedAt UpdatedAt
+}

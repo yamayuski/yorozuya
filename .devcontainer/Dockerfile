@@ -110,5 +110,13 @@ echo "${SNIPPET}" >> "/home/${USERNAME}/.zshrc"
 unset SNIPPET
 EOL
 
+# Installs deno
+COPY --from=mirror.gcr.io/denoland/deno:bin /deno /usr/bin/deno
+
+ENV DENO_USE_CGROUPS=1 \
+    DENO_DIR=/deno-dir/ \
+    DENO_INSTALL_ROOT=/usr/local
+RUN mkdir /deno-dir/ && chown ${USER_UID}:${USER_GID} /deno-dir/
+
 WORKDIR /workspace
 USER ${USERNAME}

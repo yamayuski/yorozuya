@@ -1,0 +1,6 @@
+{
+  "workspace": [
+    "client",
+    "server"
+  ]
+}

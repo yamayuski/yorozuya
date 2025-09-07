@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/refs/heads/main/schemas/devContainer.schema.json",
-  "name": "DevContainer Template",
+  "name": "Yorozuya",
   "dockerComposeFile": [
     // You can add your custom compose files here.
     "../compose.yaml",
@@ -15,6 +15,12 @@
   "remoteEnv": {
     "LOCAL_WORKSPACE_FOLDER": "{localWorkspaceFolder:/workspace}"
   },
+  "containerEnv": {
+    "DENO_USE_CGROUPS": "1",
+    "DENO_DIR": "/deno-dir/",
+    "DENO_INSTALL_ROOT": "/usr/local"
+  },
+  "postCreateCommand": "sudo mkdir -pm 777 /deno-dir/",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
       "configureZshAsDefaultShell": true,
@@ -54,7 +60,8 @@
         "christian-kohler.path-intellisense",
         "mikestead.dotenv",
         "bierner.markdown-mermaid",
-        "donjayamanne.git-extension-pack"
+        "donjayamanne.git-extension-pack",
+        "denoland.vscode-deno"
       ],
       "mcp": {
       },

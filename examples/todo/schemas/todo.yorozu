@@ -1,0 +1,51 @@
+version "0.0.1";
+
+primitive TodoListId {
+    type "string"
+    description "TodoList Identifier"
+    format "uuid"
+    hint unique
+    hint serverGenerated
+}
+
+primitive TodoListTitle {
+    type "string"
+    description "TodoList Title"
+    hint maxLength 80
+}
+
+primitive TodoId {
+    type "string"
+    description "Todo Identifier"
+    format "uuid"
+    hint unique
+    hint serverGenerated
+}
+
+primitive TodoContent {
+    type "string"
+    description "Main Content"
+    hint maxLength 65535
+}
+
+primitive TodoState {
+    type "boolean"
+    description "Todo is done or not"
+    hint default false
+}
+
+@mixin(EntityTimestamp)
+entity TodoList {
+    id TodoListId @primary
+    title TodoListTitle
+    author User
+    todos Todo[]
+}
+
+@mixin(EntityTimestamp)
+entity Todo {
+    id TodoId @primary
+    listId TodoListId @index
+    content TodoContent
+    done TodoState
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@yorozuya/vscode-extension",
+  "displayName": "Yorozuya - vscode extension",
+  "description": "Yorozuya - vscode extension",
+  "version": "0.0.1",
+  "publisher": "Masaru Yamagishi",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Formatters",
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "yorozu",
+        "extensions": [
+          ".yorozu"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "yorozu",
+        "scopeName": "source.yorozu",
+        "path": "./syntaxes/yorozu.tmLanguage.json"
+      }
+    ]
+  }
+}

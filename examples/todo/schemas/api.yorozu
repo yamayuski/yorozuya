@@ -1,0 +1,76 @@
+version "0.0.1";
+
+vo RegisterUserRequest {
+    email Email
+    name UserName
+    password UserPassword
+}
+
+vo RegisterUserResponse {
+    user User
+}
+
+api RegisterUser {
+    method "post"
+    path "/api/auth/register"
+    request RegisterUserRequest
+    response RegisterUserResponse
+}
+
+vo LoginUserRequest {
+    email Email
+    password UserPassword
+}
+
+vo LoginUserResponse {
+    user User
+}
+
+api LoginUser {
+    method "post"
+    path "/api/auth/login"
+    request LoginUserRequest
+    response LoginUserResponse
+}
+
+vo LogoutUserRequest {}
+
+vo LogoutUserResponse {}
+
+api LogoutUser {
+    method "post"
+    path "/api/auth/logout"
+    with "authentication"
+    request LogoutUserRequest
+    response LogoutUserResponse
+}
+
+vo GetTodoListRequest {}
+
+vo GetTodoListResponse {
+    todoLists TodoList[]
+}
+
+api GetTodoList {
+    method "get"
+    path "/api/todolist"
+    with "authentication"
+    with "authorization:todo.read"
+    request GetTodoListRequest
+    response GetTodoListResponse
+}
+
+vo DoneTodoRequest {
+    todoId TodoId
+}
+
+vo DoneTodoResponse {}
+
+api DoneTodo {
+    method "post"
+    path "/api/todolist/done"
+    with "authentication"
+    with "authorization:todo.write"
+    request DoneTodoRequest
+    response DoneTodoResponse
+}
